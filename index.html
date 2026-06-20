@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patience John Okon — Social Media Manager</title>
+<meta name="description" content="Social media manager for Web3, DeFi, AI, and EdTech brands. Content strategy, calendars, and community-first growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   TOKENS
+============================================ */
+:root {
+  --bg: #0B0E11;
+  --surface: #15191F;
+  --surface-2: #1A1F26;
+  --border: #262C35;
+  --text: #E8E6E1;
+  --text-dim: #9CA3AF;
+  --text-faint: #6B7280;
+  --accent: #E8845C;
+  --accent-dim: #B5613F;
+  --accent-glow: rgba(232, 132, 92, 0.18);
+
+  --pill-aware: #E8845C;
+  --pill-edu: #6FA8A0;
+  --pill-community: #C9A14A;
+  --pill-trust: #8C8FE0;
+
+  --font-display: 'Space Grotesk', 'JetBrains Mono', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  --max-width: 1100px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--accent-glow); color: var(--text); }
+
+/* subtle grain texture overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ============================================
+   NAV
+============================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(11, 14, 17, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+.nav-logo-dot { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+  position: relative;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* ============================================
+   TICKER
+============================================ */
+.ticker-wrap {
+  position: fixed;
+  top: 53px;
+  left: 0; right: 0;
+  z-index: 99;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 7px 0;
+}
+.ticker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  animation: scroll-ticker 32s linear infinite;
+  padding-left: 100%;
+}
+.ticker-item { color: var(--accent-dim); }
+.ticker-sep { margin: 0 18px; color: var(--border); }
+
+@keyframes scroll-ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================
+   HERO
+============================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 24px 60px;
+  position: relative;
+  background:
+    radial-gradient(ellipse 800px 500px at 50% -10%, var(--accent-glow), transparent 60%);
+}
+
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.hero-handle {
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 500;
+  color: var(--text-faint);
+  letter-spacing: 0;
+}
+
+.hero-line {
+  font-size: clamp(17px, 2vw, 21px);
+  color: var(--text-dim);
+  max-width: 560px;
+  line-height: 1.55;
+  margin-bottom: 40px;
+}
+
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 14px 26px;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #0B0E11;
+  font-weight: 600;
+}
+.btn-primary:hover { background: #f0986e; transform: translateY(-1px); }
+.btn-ghost {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* pillar strip in hero */
+.hero-pillars {
+  max-width: var(--max-width);
+  margin: 64px auto 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+}
+.hero-pillar {
+  padding: 20px 4px 0;
+  border-right: 1px solid var(--border);
+}
+.hero-pillar:last-child { border-right: none; }
+.hp-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+.hp-value {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* ============================================
+   SECTIONS
+============================================ */
+.section {
+  padding: 100px 24px;
+  border-top: 1px solid var(--border);
+}
+.section-dark { background: var(--surface); }
+.section-inner { max-width: var(--max-width); margin: 0 auto; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.section-body {
+  font-size: 17px;
+  color: var(--text-dim);
+  max-width: 620px;
+  margin-bottom: 16px;
+}
+
+.note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-top: 28px;
+  letter-spacing: 0.02em;
+}
+
+/* platform grid */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 48px;
+  border: 1px solid var(--border);
+}
+.platform-card {
+  background: var(--bg);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.platform-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.platform-meta {
+  font-size: 13px;
+  color: var(--text-faint);
+  line-height: 1.5;
+}
+
+/* calendar strip — signature element */
+.calendar-strip {
+  margin: 48px 0 20px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow-x: auto;
+}
+.cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(110px, 1fr));
+}
+.cal-row-head span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  padding: 14px 12px 8px;
+  border-right: 1px solid var(--border);
+}
+.cal-row-head span:last-child { border-right: none; }
+
+.cal-pill {
+  margin: 0 8px 14px;
+  padding: 9px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-radius: 2px;
+  color: #0B0E11;
+  font-weight: 600;
+  text-align: center;
+}
+.pill-aware { background: var(--pill-aware); }
+.pill-edu { background: var(--pill-edu); }
+.pill-community { background: var(--pill-community); }
+.pill-trust { background: var(--pill-trust); }
+
+.pillar-legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.pillar-legend span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* calendar links list */
+.calendar-list {
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.calendar-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left 0.2s ease, color 0.2s ease;
+}
+.calendar-link:hover { padding-left: 12px; color: var(--accent); }
+.cl-name { font-size: 15px; }
+.cl-arrow { font-family: var(--font-mono); color: var(--text-faint); }
+.calendar-link:hover .cl-arrow { color: var(--accent); }
+
+/* work grid */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+.work-card {
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.work-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.work-platform {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.work-desc { font-size: 16px; color: var(--text); }
+.work-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-top: 8px;
+}
+
+/* tools grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 48px;
+  border: 1px solid var(--border);
+}
+.tool-block {
+  background: var(--surface);
+  padding: 28px;
+}
+.tool-block h3 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.tool-block p { font-size: 15px; color: var(--text-dim); }
+
+/* contact */
+.section-contact {
+  background: linear-gradient(180deg, var(--bg) 0%, #0E1216 100%);
+}
+.contact-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 48px;
+}
+.contact-sep { margin: 0 12px; color: var(--text-faint); }
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.contact-link {
+  background: var(--bg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.2s ease;
+}
+.contact-link:not(.contact-link-static):hover { background: var(--surface-2); }
+.cl-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+.cl-value { font-size: 16px; color: var(--accent); }
+
+/* footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  display: flex;
+  gap: 12px;
+}
+.footer-sep { color: var(--border); }
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 760px) {
+  .nav-links {
+    position: fixed;
+    top: 53px; left: 0; right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 20px;
+    transform: translateY(-150%);
+    transition: transform 0.25s ease;
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-toggle { display: flex; }
+
+  .ticker-wrap { top: 53px; }
+  .hero { padding-top: 120px; }
+
+  .hero-pillars { grid-template-columns: repeat(2, 1fr); }
+  .hero-pillar:nth-child(2) { border-right: none; }
+  .hero-pillar:nth-child(3), .hero-pillar:nth-child(4) { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; }
+
+  .platform-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .contact-links { grid-template-columns: 1fr; }
+
+  .cal-row { grid-template-columns: repeat(7, 140px); }
+}
+
+@media (max-width: 420px) {
+  .platform-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ NOISE / GRAIN OVERLAY ============ -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">PJO<span class="nav-logo-dot">·</span>SMM</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ STATUS TICKER ============ -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span class="ticker-item">UYO, NG · WAT (UTC+1)</span>
+    <span class="ticker-sep">/</span>
+    <span class="ticker-item">X · INSTAGRAM · FACEBOOK · TIKTOK</span>
+    <span class="ticker-sep">/</span>
+    <span class="ticker-item">STATUS: OPEN FOR FREELANCE</span>
+    <span class="ticker-sep">/</span>
+    <span class="ticker-item">FOCUS: WEB3 · DEFI · AI · EDTECH</span>
+    <span class="ticker-sep">/</span>
+    <span class="ticker-item">UYO, NG · WAT (UTC+1)</span>
+    <span class="ticker-sep">/</span>
+    <span class="ticker-item">X · INSTAGRAM · FACEBOOK · TIKTOK</span>
+    <span class="ticker-sep">/</span>
+    <span class="ticker-item">STATUS: OPEN FOR FREELANCE</span>
+    <span class="ticker-sep">/</span>
+    <span class="ticker-item">FOCUS: WEB3 · DEFI · AI · EDTECH</span>
+    <span class="ticker-sep">/</span>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">SOCIAL MEDIA MANAGER</p>
+    <h1 class="hero-title">
+      Patience John Okon
+      <span class="hero-handle">@NightFlower_1</span>
+    </h1>
+    <p class="hero-line">I build social brands on consistency, not virality — using content pillars and a recurring rhythm to compound trust over time.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">See the work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-pillars" id="pillarStrip">
+    <!-- populated by JS: live pillar strip -->
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ ABOUT / PLATFORMS ============ -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <p class="eyebrow">WHO I AM</p>
+      <h2 class="section-title">Content strategist for crypto-native and AI-native brands.</h2>
+      <p class="section-body">
+        Based in Uyo, Nigeria, finishing a B.Eng in Chemical Engineering while building social
+        strategy for Web3, DeFi, AI, and EdTech projects. I manage X, Instagram, Facebook, and
+        TikTok — turning a brand's voice into a system: content pillars, a weekly rhythm, and a
+        calendar that scales past one person's memory.
+      </p>
+      <div class="platform-grid">
+        <div class="platform-card">
+          <span class="platform-name">X</span>
+          <span class="platform-meta">Threads · GM rhythm · DeFi education</span>
+        </div>
+        <div class="platform-card">
+          <span class="platform-name">Instagram</span>
+          <span class="platform-meta">Carousels · Reels · Community posts</span>
+        </div>
+        <div class="platform-card">
+          <span class="platform-name">Facebook</span>
+          <span class="platform-meta">Campaign copy · Community spotlights</span>
+        </div>
+        <div class="platform-card">
+          <span class="platform-name">TikTok</span>
+          <span class="platform-meta">Short-form brand voice</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STRATEGY (calendar signature element) ============ -->
+  <section class="section section-dark" id="strategy">
+    <div class="section-inner">
+      <p class="eyebrow">HOW I PLAN</p>
+      <h2 class="section-title">Pillars first. Rhythm second. Trend-jacking when it earns its place.</h2>
+      <p class="section-body">
+        Every calendar I build starts with 3–5 pillars, then gets mapped onto a recurring weekly
+        rhythm so an audience knows what to expect without knowing exactly what's coming.
+      </p>
+
+      <div class="calendar-strip" role="img" aria-label="Sample weekly content rhythm">
+        <div class="cal-row cal-row-head">
+          <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+        </div>
+        <div class="cal-row">
+          <span class="cal-pill pill-edu">GM Tip</span>
+          <span class="cal-pill pill-aware">Education</span>
+          <span class="cal-pill pill-community">Community Q</span>
+          <span class="cal-pill pill-edu">Prompt Drop</span>
+          <span class="cal-pill pill-trust">News Digest</span>
+          <span class="cal-pill pill-aware">Spotlight</span>
+          <span class="cal-pill pill-community">Reflection</span>
+        </div>
+      </div>
+
+      <div class="pillar-legend">
+        <span><i class="dot pill-aware"></i>Awareness</span>
+        <span><i class="dot pill-edu"></i>Education</span>
+        <span><i class="dot pill-community"></i>Community</span>
+        <span><i class="dot pill-trust"></i>Trust</span>
+      </div>
+
+      <div class="calendar-list">
+        <a class="calendar-link" href="https://docs.google.com/document/d/16yxO4Njahczt2vfvK3Z2LZgI_XttzFaRBdaVFnMSmH0/edit?usp=sharing" target="_blank" rel="noopener">
+          <span class="cl-name">Gemsnode — Launch campaign copy</span>
+          <span class="cl-arrow">→</span>
+        </a>
+        <a class="calendar-link" href="https://docs.google.com/document/d/1BjqgCkdwpxVmH9s9fLaRj_DIbGMZlGFlBwLVVoO-CUw/edit?usp=sharing" target="_blank" rel="noopener">
+          <span class="cl-name">Gemsnode — One-month content calendar</span>
+          <span class="cl-arrow">→</span>
+        </a>
+        <a class="calendar-link" href="https://docs.google.com/document/d/1MYlGLvi5i2-6F8uqLHRdvPmoa06S9ojCdyhpsOFLYo4/edit?usp=sharing" target="_blank" rel="noopener">
+          <span class="cl-name">Hair &amp; beauty brand — Two-week granular calendar</span>
+          <span class="cl-arrow">→</span>
+        </a>
+        <a class="calendar-link" href="https://docs.google.com/document/d/1VScXT16V5xbPMQiTg68rnahKCPBRyPwoM8iv77JLjFY/edit?usp=sharing" target="_blank" rel="noopener">
+          <span class="cl-name">Hult Prize UniUyo — One-month pillar calendar</span>
+          <span class="cl-arrow">→</span>
+        </a>
+        <a class="calendar-link" href="https://docs.google.com/document/d/1HYCYcfJHiuqYDWXYi8FO0LjEvHulFVTL8rA20i0nxas/edit?usp=sharing" target="_blank" rel="noopener">
+          <span class="cl-name">Personal DeFi/AI brand — Three-month X calendar</span>
+          <span class="cl-arrow">→</span>
+        </a>
+      </div>
+      <p class="note">Process: ideate against the pillar structure → draft hooks &amp; CTAs → client/lead review → schedule.</p>
+    </div>
+  </section>
+
+  <!-- ============ WORK SAMPLES ============ -->
+  <section class="section" id="work">
+    <div class="section-inner">
+      <p class="eyebrow">SAMPLE WORK</p>
+      <h2 class="section-title">Live posts, not just mockups.</h2>
+      <div class="work-grid">
+        <a class="work-card" href="https://x.com/i/status/2067955076501533083" target="_blank" rel="noopener">
+          <span class="work-platform">X</span>
+          <span class="work-desc">Post sample</span>
+          <span class="work-link">View on X →</span>
+        </a>
+        <a class="work-card" href="https://x.com/i/status/2061752251572515167" target="_blank" rel="noopener">
+          <span class="work-platform">X</span>
+          <span class="work-desc">Post sample</span>
+          <span class="work-link">View on X →</span>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/p/DSw3P7ACL0e/" target="_blank" rel="noopener">
+          <span class="work-platform">Instagram</span>
+          <span class="work-desc">Post sample</span>
+          <span class="work-link">View on Instagram →</span>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/reel/DQMKabQit-J/" target="_blank" rel="noopener">
+          <span class="work-platform">Instagram</span>
+          <span class="work-desc">Reel sample</span>
+          <span class="work-link">View on Instagram →</span>
+        </a>
+      </div>
+      <p class="note">Additional design and carousel samples available as image files on request.</p>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS / ANALYTICS ============ -->
+  <section class="section section-dark" id="tools">
+    <div class="section-inner">
+      <p class="eyebrow">STACK</p>
+      <h2 class="section-title">What I work with.</h2>
+      <div class="tools-grid">
+        <div class="tool-block">
+          <h3>Scheduling</h3>
+          <p>Buffer</p>
+        </div>
+        <div class="tool-block">
+          <h3>Design</h3>
+          <p>Canva, AI-assisted content &amp; image tools</p>
+        </div>
+        <div class="tool-block">
+          <h3>Analytics</h3>
+          <p>Buffer, Meta Suite — tracking impressions, likes, follower growth</p>
+        </div>
+        <div class="tool-block">
+          <h3>Automation</h3>
+          <p>Zapier</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-contact" id="contact">
+    <div class="section-inner">
+      <p class="eyebrow">NEXT UP</p>
+      <h2 class="section-title">Looking for early-stage Web3, DeFi, AI, or EdTech brands that need a voice built from scratch — not just a calendar filled in.</h2>
+      <div class="contact-meta">
+        <span>Freelance &amp; part-time</span>
+        <span class="contact-sep">·</span>
+        <span>Pay structure open / negotiable</span>
+      </div>
+      <div class="contact-links">
+        <a href="https://x.com/NightFlower_1" target="_blank" rel="noopener" class="contact-link">
+          <span class="cl-label">X</span>
+          <span class="cl-value">@NightFlower_1</span>
+        </a>
+        <a href="https://www.linkedin.com/in/patience-john-b0987124a" target="_blank" rel="noopener" class="contact-link">
+          <span class="cl-label">LinkedIn</span>
+          <span class="cl-value">patience-john</span>
+        </a>
+        <a href="https://t.me/Knight_flowerr" target="_blank" rel="noopener" class="contact-link">
+          <span class="cl-label">Telegram</span>
+          <span class="cl-value">@Knight_flowerr</span>
+        </a>
+        <span class="contact-link contact-link-static">
+          <span class="cl-label">Discord</span>
+          <span class="cl-value">@Knight_flowerr</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© 2026 Patience John Okon</span>
+    <span class="footer-sep">·</span>
+    <span>Uyo, Nigeria</span>
+  </div>
+</footer>
+
+<script>
+// ===== Mobile nav toggle =====
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen);
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// ===== Populate hero pillar strip =====
+const pillars = [
+  { label: 'Pillars', value: 'Awareness · Education' },
+  { label: 'Rhythm', value: 'Weekly anchors' },
+  { label: 'Platforms', value: '4 managed' },
+  { label: 'Reach', value: '100+ per account' },
+];
+
+const pillarStrip = document.getElementById('pillarStrip');
+pillars.forEach(p => {
+  const el = document.createElement('div');
+  el.className = 'hero-pillar';
+  el.innerHTML = `<span class="hp-label">${p.label}</span><span class="hp-value">${p.value}</span>`;
+  pillarStrip.appendChild(el);
+});
+
+// ===== Scroll-reveal for sections =====
+const revealEls = document.querySelectorAll('.section-inner');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+revealEls.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+
+// ===== Active nav link on scroll =====
+const sections = document.querySelectorAll('main .section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const id = entry.target.getAttribute('id');
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (!link) return;
+    if (entry.isIntersecting) {
+      navAnchors.forEach(a => a.style.color = '');
+      link.style.color = 'var(--accent)';
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+
+sections.forEach(s => navObserver.observe(s));
+
+</script>
+</body>
+</html>
